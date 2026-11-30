@@ -34,6 +34,10 @@ buildUBoot {
       .${xlnxVersion};
   };
 
+  extraPatches = [
+    ./u-boot-xlnx-binman-importlib-resources.patch
+  ];
+
   defconfig = "xilinx_${platform}_virt_defconfig";
   extraMeta.platforms = if platform == "zynq" then [ "armv7l-linux" ] else [ "aarch64-linux" ];
 

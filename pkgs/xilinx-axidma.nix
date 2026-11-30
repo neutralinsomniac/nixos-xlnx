@@ -4,6 +4,7 @@
   fetchFromGitHub,
   fetchpatch,
   kernel,
+  kernelModuleMakeFlags,
   which,
   doxygen,
 }:
@@ -60,7 +61,12 @@ stdenv.mkDerivation {
     install -Dm555 outputs/axidma_transfer -t $bin/bin/
     install -Dm444 include/axidma_ioctl.h -t $dev/include/
     install -Dm444 include/libaxidma.h -t $dev/include/
-    install -Dm444 outputs/axidma.ko -t $drivers/lib/modules/${kernel.modDirVersion}/extra/
+    make -C ${kernel.dev}/lib/modules/${kernel.modDirVersion}/build \
+      M=$PWD/driver \
+      ${lib.escapeShellArgs kernelModuleMakeFlags} \
+      INSTALL_MOD_PATH=$drivers \
+      INSTALL_MOD_DIR=extra \
+      modules_install
     runHook postInstall
   '';
 
